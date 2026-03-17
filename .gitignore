@@ -1,0 +1,7 @@
+# Données
+contacts.csv
+
+# Environnement virtuel
+env/
+__pycache__/
+*.pyc
