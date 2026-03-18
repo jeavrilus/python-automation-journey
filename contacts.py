@@ -127,6 +127,27 @@ def valider_email(email):
     return False  # ← tous les autres cas → invalide
 
 
+def trier_contacts():
+    """Affiche les contacts triés par ordre alphabétique."""
+    with open(FICHIER, "r", encoding="utf-8") as f:
+        contacts = [c for c in csv.DictReader(f) if c["nom"].strip()]
+
+    contacts_tries = sorted(contacts, key=lambda c: c["nom"].lower())
+
+    print(f"\n{'NOM':<20} {'EMAIL':<30} {'TELEPHONE':<15}")
+    print("-" * 65)
+    for c in contacts_tries:
+        print(f"{c['nom']:<20} {c['email']:<30} {c['telephone']:<15}")
+
+
+def compter_contacts():
+    """Affiche le nombre total de contacts enregistrés."""
+    with open(FICHIER, "r", encoding="utf-8") as f:
+        contacts = [c for c in csv.DictReader(f) if c["nom"].strip()]
+    nb_contacts = len(contacts)
+    print(f"Le dossier contient {nb_contacts} contacts.")
+
+
 def menu():
     """Boucle principale du programme"""
     initialiser_fichier()
@@ -137,7 +158,9 @@ def menu():
         print("3.  Rechercher un contact")
         print("4.  Supprimer un contact")
         print("5.  Modifier un contact")
-        print("6.  Quitter")
+        print("6.  Trier les contacts alphabétiquement")
+        print("7.  Denombrer les contacts")
+        print("8.  Quitter")
 
         choix = input("Ton choix : ").strip()
 
@@ -158,6 +181,10 @@ def menu():
             nom = input("Nom à modifier : ").strip()
             modifier_contact(nom)
         elif choix == "6":
+            trier_contacts()
+        elif choix == "7":
+            compter_contacts()
+        elif choix == "8":
             print("👋 À bientôt !")
             break  # ← seule façon de sortir
         else:
